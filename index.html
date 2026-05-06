@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>鈴木ファン | Phan Thanh Xuan Uyen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --card: #1a1d27;
+      --accent: #7c6aff;
+      --accent2: #ff6a9e;
+      --text: #e8eaf6;
+      --muted: #9e9eb5;
+      --border: #2c2f45;
+      --radius: 16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans JP', 'Noto Sans CJK JP', 'Noto Sans', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 8px 48px rgba(124, 106, 255, 0.15);
+    }
+
+    /* ── Header banner ── */
+    .banner {
+      background: linear-gradient(135deg, #1e1b4b 0%, #3b1f5e 50%, #1a1d27 100%);
+      padding: 40px 32px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: radial-gradient(circle, rgba(124,106,255,.35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .banner::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: 10%;
+      width: 160px; height: 160px;
+      background: radial-gradient(circle, rgba(255,106,158,.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 16px;
+      position: relative; z-index: 1;
+      border: 3px solid rgba(255,255,255,.12);
+      box-shadow: 0 4px 20px rgba(124,106,255,.4);
+    }
+
+    .name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: .3px;
+      position: relative; z-index: 1;
+      line-height: 1.25;
+    }
+
+    .biz-name {
+      margin-top: 6px;
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+      position: relative; z-index: 1;
+      letter-spacing: .5px;
+    }
+
+    /* ── Body ── */
+    .body { padding: 28px 32px 32px; }
+
+    .section-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    /* Skills */
+    .skills-box {
+      background: rgba(124,106,255,.07);
+      border: 1px solid rgba(124,106,255,.2);
+      border-radius: 12px;
+      padding: 18px 20px;
+      font-size: .93rem;
+      line-height: 1.85;
+      color: var(--text);
+      margin-bottom: 28px;
+    }
+
+    /* Tags */
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+
+    .tag {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: .8rem;
+      color: var(--muted);
+      letter-spacing: .3px;
+    }
+
+    .tag.highlight {
+      background: rgba(124,106,255,.15);
+      border-color: rgba(124,106,255,.35);
+      color: #bbb4ff;
+    }
+
+    /* Divider */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 0 0 28px; }
+
+    /* Contact links */
+    .links { display: flex; flex-direction: column; gap: 12px; }
+
+    .link-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      transition: background .2s, border-color .2s, transform .15s;
+    }
+
+    .link-item:hover {
+      background: rgba(124,106,255,.12);
+      border-color: rgba(124,106,255,.4);
+      transform: translateY(-2px);
+    }
+
+    .link-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .link-icon.email  { background: linear-gradient(135deg,#ea4335,#fbbc04); }
+    .link-icon.fb     { background: #1877f2; }
+    .link-icon.line   { background: #06c755; }
+    .link-icon.zalo   { background: #0068ff; }
+
+    .link-text { display: flex; flex-direction: column; }
+    .link-label { font-size: .72rem; color: var(--muted); letter-spacing: .8px; text-transform: uppercase; }
+    .link-value { font-size: .9rem; margin-top: 2px; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 16px 32px 24px;
+      color: var(--muted);
+      font-size: .75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 480px) {
+      .banner { padding: 28px 20px 22px; }
+      .body { padding: 22px 20px 24px; }
+      .name { font-size: 1.35rem; }
+      .footer { padding: 14px 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+
+    <!-- ── Header ── -->
+    <div class="banner">
+      <div class="avatar">SP</div>
+      <div class="name">Phan Thanh Xuan Uyen</div>
+      <div class="biz-name">鈴木ファン</div>
+    </div>
+
+    <!-- ── Body ── -->
+    <div class="body">
+
+      <!-- Skills -->
+      <div class="section-label">Skills &amp; Background</div>
+      <div class="skills-box">
+        マイクロサービスアーキテクチャを軸に、モバイル・バックエンド・インフラを横断したフルスタックエンジニアです。<br><br>
+        これまで FinTech や IoT 領域など、高い信頼性・拡張性が求められるシステムにおいて、要件定義から設計、実装、運用まで一貫に関わりました。<br><br>
+        特に、DevOps の推進による開発プロセスの最適化や、CI/CD・インフラ自動化によるリードタイム短縮と品質向上に貢献してきた実績があります。また、ステートマシン設計やマイクロサービス設計を通じて、複雑なシステムにおいても保守性・可読性の高いアーキテクチャを実現してきました。<br><br>
+        加えて、テックリードやエンジニアリングマネージャーとして、技術選定・開発体制構築・チーム推進を担ってきた経験から、個人の開発力に加えてチーム全体の生産性を最大化できます。<br><br>
+        生成 AI によりプロジェクトを引っ張れる <strong>Harness エンジニア</strong>です。
+      </div>
+
+      <!-- Tag chips -->
+      <div class="tags">
+        <span class="tag highlight">Microservices</span>
+        <span class="tag highlight">Full-Stack</span>
+        <span class="tag highlight">DevOps / CI-CD</span>
+        <span class="tag highlight">Generative AI</span>
+        <span class="tag">FinTech</span>
+        <span class="tag">IoT</span>
+        <span class="tag">Mobile</span>
+        <span class="tag">Backend</span>
+        <span class="tag">Infrastructure</span>
+        <span class="tag">Tech Lead</span>
+        <span class="tag">Engineering Manager</span>
+      </div>
+
+      <hr class="divider" />
+
+      <!-- Contact -->
+      <div class="section-label">Contact</div>
+      <div class="links">
+
+        <a class="link-item" href="mailto:phanthanhxuanuyen@gmail.com">
+          <div class="link-icon email">✉️</div>
+          <div class="link-text">
+            <span class="link-label">Email</span>
+            <span class="link-value">phanthanhxuanuyen@gmail.com</span>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://www.facebook.com/share/18N3EEmcJz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon fb">f</div>
+          <div class="link-text">
+            <span class="link-label">Facebook</span>
+            <span class="link-value">facebook.com / 鈴木ファン</span>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://line.me/R/ti/p/suzukiphan" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon line">L</div>
+          <div class="link-text">
+            <span class="link-label">LINE</span>
+            <span class="link-value">@suzukiphan</span>
+          </div>
+        </a>
+
+        <a class="link-item" href="https://zaloapp.com/qr/p/d6kfw9u1cblm" target="_blank" rel="noopener noreferrer">
+          <div class="link-icon zalo">Z</div>
+          <div class="link-text">
+            <span class="link-label">Zalo</span>
+            <span class="link-value">zaloapp.com / 鈴木ファン</span>
+          </div>
+        </a>
+
+      </div>
+    </div><!-- /.body -->
+
+    <div class="footer">© 2025 Phan Thanh Xuan Uyen · 鈴木ファン · All rights reserved.</div>
+  </div>
+</body>
+</html>
